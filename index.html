@@ -1,0 +1,61 @@
+<!-- 1755162258030 -->
+<!DOCTYPE html>
+<html lang="en-us">
+  <head>
+    <script src="./patch/cloner-v28.js"></script>
+    <meta charset="utf-8">
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+    <title>Traffic Mania</title>
+    <link rel="shortcut icon" href="TemplateData/favicon.ico">
+    <link rel="stylesheet" href="TemplateData/style.css">
+    <script src="./patch/google/jquery-3.6.3.min.js?https://ajax.googleapis.com/ajax/libs/jquery/3.6.3/jquery.min.js"></script>
+    <script type="text/javascript"
+    	src="./patch/coolmathgames/cmg-ads.js?https://www.coolmathgames.com/sites/default/files/cmg-ads.js">
+    </script>
+    <script src="TemplateData/UnityProgress.js"></script>  
+    <script src="Build/UnityLoader.js"></script>
+    <script>
+      var gameInstance = UnityLoader.instantiate("gameContainer", "Build/a.json", {onProgress: UnityProgress});
+
+      function triggerAdBreak() {
+        cmgAdBreak();
+    }
+    // To trigger the event Listener adBreakStart
+    document.addEventListener("adBreakStart", () => {
+        gameInstance.SendMessage("CoolMath", "PauseGame");
+    });
+    // To trigger the event Listener adBreakComplete
+    document.addEventListener("adBreakComplete", () => {
+        gameInstance.SendMessage("CoolMath", "ResumeGame");
+    });
+
+    </script>
+	<style>
+	body {
+		margin:0px;
+		padding:0px;
+	}
+	
+	#gameContainer {
+	    width: 100vw;
+		height: 100vh;
+		padding: 0px;
+		margin: 0px;
+		border: 0px;
+		position: relative;
+		background: rgb(0, 0, 0);
+		overflow: hidden;
+	}
+	</style>
+  </head>
+  <body style= "margin: 0px; padding: 0px; overflow: hidden;">
+    <div class="webgl-content">
+      <div id="gameContainer"></div>
+      <!--<div class="footer">
+        <div class="webgl-logo"></div>
+        <div class="fullscreen" onclick="gameInstance.SetFullscreen(1)"></div>
+        <div class="title">Traffic Mania</div>
+      </div>-->
+    </div>
+  </body>
+</html>
